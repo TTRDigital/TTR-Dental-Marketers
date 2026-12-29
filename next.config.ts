@@ -33,6 +33,18 @@ const nextConfig: NextConfig = {
   images: {
     formats: ["image/avif", "image/webp"],
   },
+  // Temporary forward: every page goes to the dental page of the main website.
+  // Remove this block to bring the site back. The Google verification file and
+  // the build's own files under /_next stay reachable.
+  async redirects() {
+    return [
+      {
+        source: "/:path((?!_next/|google2a5f5160521b4915\\.html).*)",
+        destination: "https://www.ttrdigitalmarketing.com/dental-marketing",
+        permanent: false,
+      },
+    ];
+  },
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];
   },
